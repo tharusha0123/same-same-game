@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAME SAME?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app">
+
+        <!-- WELCOME SCREEN -->
+        <section id="welcomeScreen" class="screen">
+            <div class="top-label">THE PHOTO CHALLENGE</div>
+
+            <h1>SAME <span>SAME?</span></h1>
+            <p class="subtitle">Look closely. Trust your eyes.</p>
+
+            <div class="welcome-card">
+                <div class="welcome-icon">◉</div>
+                <h2>Can you spot the difference?</h2>
+                <p>Two photos. One decision. How sharp are your eyes?</p>
+
+                <div class="welcome-stats">
+                    <div>
+                        <strong id="welcomeBest">0</strong>
+                        <small>BEST SCORE</small>
+                    </div>
+                    <div>
+                        <strong id="totalPairs">8</strong>
+                        <small>PHOTO PAIRS</small>
+                    </div>
+                </div>
+
+                <button id="startBtn" class="primary-btn">
+                    PLAY NOW <span>→</span>
+                </button>
+            </div>
+
+            <div class="how-to">
+                <h3>HOW TO PLAY</h3>
+                <div class="instruction">
+                    <span>01</span>
+                    <p>Look carefully at both photos.</p>
+                </div>
+                <div class="instruction">
+                    <span>02</span>
+                    <p>Choose SAME or DIFFERENT.</p>
+                </div>
+                <div class="instruction">
+                    <span>03</span>
+                    <p>Answer quickly and earn bonus points.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME SCREEN -->
+        <section id="gameScreen" class="screen hidden">
+
+            <header class="game-header">
+                <div>
+                    <h2>SAME <span>SAME?</span></h2>
+                    <small>THE PHOTO CHALLENGE</small>
+                </div>
+                <button id="homeBtn" class="text-btn">EXIT ×</button>
+            </header>
+
+            <div class="game-stats">
+                <div class="stat-box">
+                    <small>SCORE</small>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div class="stat-box timer-box">
+                    <small>TIME LEFT</small>
+                    <strong id="timer">60</strong>
+                </div>
+
+                <div class="stat-box">
+                    <small>BEST</small>
+                    <strong id="bestScore">0</strong>
+                </div>
+            </div>
+
+            <div class="timer-track">
+                <div id="timerBar"></div>
+            </div>
+
+            <div class="round-info">
+                <span id="roundNumber">PAIR 01 / 08</span>
+                <span id="streak">0 STREAK</span>
+            </div>
+
+            <div class="photos">
+                <div class="photo-card">
+                    <div class="photo-label">PHOTO A</div>
+                    <img id="photoA" src="" alt="Photo A">
+                </div>
+
+                <div class="photo-card">
+                    <div class="photo-label">PHOTO B</div>
+                    <img id="photoB" src="" alt="Photo B">
+                </div>
+            </div>
+
+            <p id="message" class="message">Are these two photos the same?</p>
+
+            <div class="answer-buttons">
+                <button id="sameBtn" class="answer-btn same-btn">
+                    SAME
+                </button>
+
+                <button id="differentBtn" class="answer-btn different-btn">
+                    DIFFERENT
+                </button>
+            </div>
+
+            <p class="game-hint">TAKE A CLOSER LOOK</p>
+        </section>
+
+        <!-- GAME OVER SCREEN -->
+        <section id="gameOverScreen" class="screen hidden">
+            <div class="top-label">CHALLENGE COMPLETE</div>
+
+            <h1 id="endHeading">NICE TRY!</h1>
+            <p class="subtitle" id="endMessage">Your challenge has ended.</p>
+
+            <div class="result-card">
+                <small>YOUR FINAL SCORE</small>
+                <strong id="finalScore">0</strong>
+
+                <div class="result-divider"></div>
+
+                <div class="result-stats">
+                    <div>
+                        <strong id="finalBest">0</strong>
+                        <small>BEST SCORE</small>
+                    </div>
+                    <div>
+                        <strong id="finalCorrect">0</strong>
+                        <small>CORRECT</small>
+                    </div>
+                    <div>
+                        <strong id="finalAccuracy">0%</strong>
+                        <small>ACCURACY</small>
+                    </div>
+                </div>
+
+                <p id="newRecord" class="record-message hidden">
+                    NEW PERSONAL BEST!
+                </p>
+            </div>
+
+            <button id="playAgainBtn" class="primary-btn">
+                PLAY AGAIN <span>→</span>
+            </button>
+
+            <button id="homeButton" class="secondary-btn">
+                BACK TO HOME
+            </button>
+        </section>
+
+        <footer>MADE FOR CURIOUS MINDS <span>✦</span></footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

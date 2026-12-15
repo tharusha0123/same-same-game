@@ -1,0 +1,500 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #f7f8f6;
+    --white: #ffffff;
+    --dark: #202522;
+    --muted: #858c86;
+    --green: #dff2e6;
+    --green-dark: #347451;
+    --blue: #e5edf8;
+    --blue-dark: #496b9a;
+    --border: #e8ebe7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.app {
+    width: 100%;
+    max-width: 850px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 35px 24px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    width: 100%;
+    animation: appear 0.35s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* WELCOME */
+
+.top-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 35px;
+}
+
+h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(42px, 9vw, 68px);
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -4px;
+    margin-top: 12px;
+}
+
+h1 span,
+.game-header h2 span {
+    color: #77a88a;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.welcome-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    max-width: 530px;
+    margin: 35px auto 0;
+    padding: 32px 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(30, 50, 35, 0.04);
+}
+
+.welcome-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: var(--green);
+    color: var(--green-dark);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    margin: 0 auto 18px;
+}
+
+.welcome-card h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.welcome-card > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.welcome-stats {
+    display: flex;
+    justify-content: center;
+    gap: 65px;
+    margin: 27px 0;
+}
+
+.welcome-stats div,
+.result-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.welcome-stats strong {
+    font-size: 25px;
+}
+
+.welcome-stats small,
+.result-stats small {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.primary-btn {
+    background: var(--dark);
+    color: white;
+    padding: 17px 25px;
+    width: 100%;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.2s ease;
+}
+
+.primary-btn span {
+    margin-left: 10px;
+}
+
+.primary-btn:hover {
+    background: #405247;
+    transform: translateY(-2px);
+}
+
+.how-to {
+    max-width: 530px;
+    margin: 35px auto;
+    width: 100%;
+}
+
+.how-to h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.instruction {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.instruction span {
+    color: #77a88a;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.instruction p {
+    color: #646d66;
+    font-size: 14px;
+}
+
+/* GAME HEADER */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 25px;
+}
+
+.game-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    letter-spacing: -1px;
+}
+
+.game-header small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.text-btn {
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.game-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    text-align: center;
+}
+
+.stat-box small {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.stat-box strong {
+    display: block;
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+.timer-box strong {
+    color: #568b69;
+}
+
+.timer-track {
+    height: 5px;
+    background: #e6eae5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#timerBar {
+    height: 100%;
+    width: 100%;
+    background: #83b395;
+    border-radius: 20px;
+    transition: width 0.3s linear;
+}
+
+.round-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 24px 0 14px;
+}
+
+#streak {
+    color: var(--green-dark);
+}
+
+/* PHOTOS */
+
+.photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.photo-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.photo-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    padding: 7px 5px 10px;
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #edf0ec;
+}
+
+.message {
+    text-align: center;
+    color: #68736b;
+    font-size: 14px;
+    margin: 22px 0;
+}
+
+.answer-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.answer-btn {
+    border-radius: 12px;
+    padding: 19px 10px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: 0.2s ease;
+}
+
+.answer-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.97);
+}
+
+.answer-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.same-btn {
+    background: var(--green);
+    color: var(--green-dark);
+}
+
+.different-btn {
+    background: var(--blue);
+    color: var(--blue-dark);
+}
+
+.game-hint {
+    text-align: center;
+    color: #a1a8a1;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* RESULTS */
+
+.result-card {
+    max-width: 530px;
+    margin: 35px auto 22px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 22px;
+    text-align: center;
+}
+
+.result-card > small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.result-card > strong {
+    display: block;
+    font-size: 60px;
+    font-family: 'Manrope', sans-serif;
+    margin: 5px 0 15px;
+}
+
+.result-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+}
+
+.result-stats {
+    display: flex;
+    justify-content: space-around;
+}
+
+.result-stats strong {
+    font-size: 20px;
+}
+
+.record-message {
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 25px;
+    letter-spacing: 1px;
+}
+
+.secondary-btn {
+    display: block;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 18px auto;
+    padding: 10px;
+}
+
+footer {
+    text-align: center;
+    margin-top: auto;
+    padding-top: 35px;
+    color: #a0a7a0;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: #77a88a;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .app {
+        padding: 22px 16px;
+    }
+
+    .top-label {
+        margin-top: 25px;
+    }
+
+    .welcome-card {
+        padding: 25px 18px;
+        margin-top: 28px;
+    }
+
+    .photos {
+        gap: 9px;
+    }
+
+    .photo-card {
+        padding: 6px;
+    }
+
+    .photo-label {
+        font-size: 9px;
+    }
+
+    .stat-box {
+        padding: 12px 5px;
+    }
+
+    .stat-box strong {
+        font-size: 21px;
+    }
+
+    .answer-btn {
+        padding: 17px 5px;
+        font-size: 12px;
+    }
+
+    .result-card > strong {
+        font-size: 52px;
+    }
+}
