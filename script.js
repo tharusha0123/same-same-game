@@ -97,8 +97,10 @@ let timerInterval = null;
 let nextRoundTimeout = null;
 
 let roundStartTime = 0;
+
 let gameRunning = false;
 let answering = false;
+let loadingGame = false;
 
 let bestScore = Number(
     localStorage.getItem("sameSameBest") || 0
@@ -146,7 +148,10 @@ function updateStats() {
 
     streakElement.textContent = `${streak} STREAK`;
 
-    const progress = Math.max(0, (timeLeft / GAME_TIME) * 100);
+    const progress = Math.max(
+        0,
+        (timeLeft / GAME_TIME) * 100
+    );
 
     timerBar.style.width = `${progress}%`;
 }
@@ -160,7 +165,6 @@ function updateWelcome() {
 /* ==================================
    SHUFFLE PHOTO PAIRS
 ================================== */
-
 
 function shuffleRounds() {
     const shuffled = [...rounds];
@@ -197,7 +201,8 @@ function shuffleRounds() {
             differentPairs.length
         ) {
             selected = differentPairs.splice(
-                Math.floor(Math.random() * differentPairs.length), 1
+                Math.floor(Math.random() * differentPairs.length),
+                1
             )[0];
 
         } else if (
@@ -205,7 +210,8 @@ function shuffleRounds() {
             samePairs.length
         ) {
             selected = samePairs.splice(
-                Math.floor(Math.random() * samePairs.length), 1
+                Math.floor(Math.random() * samePairs.length),
+                1
             )[0];
 
         } else if (samePairs.length && differentPairs.length) {
@@ -215,14 +221,18 @@ function shuffleRounds() {
             const list = chooseSame ? samePairs : differentPairs;
 
             selected = list.splice(
-                Math.floor(Math.random() * list.length), 1
+                Math.floor(Math.random() * list.length),
+                1
             )[0];
 
         } else {
-            const list = samePairs.length ? samePairs : differentPairs;
+            const list = samePairs.length
+                ? samePairs
+                : differentPairs;
 
             selected = list.splice(
-                Math.floor(Math.random() * list.length), 1
+                Math.floor(Math.random() * list.length),
+                1
             )[0];
         }
 
@@ -235,10 +245,56 @@ function shuffleRounds() {
 
 
 /* ==================================
+   PRELOAD ALL PHOTOS
+================================== */
+
+function preloadImages() {
+
+    const imagePaths = [
+        ...new Set(
+            rounds.flatMap(round => [
+                round.a,
+                round.b
+            ])
+        )
+    ];
+
+    return Promise.all(
+        imagePaths.map(path => {
+
+            return new Promise((resolve, reject) => {
+
+                const img = new Image();
+
+                img.onload = () => resolve();
+
+                img.onerror = () => reject(path);
+
+                img.src = path;
+
+                // Already loaded from browser cache
+                if (
+                    img.complete &&
+                    img.naturalWidth > 0
+                ) {
+                    resolve();
+                }
+
+            });
+
+        })
+    );
+}
+
+
+/* ==================================
    START GAME
 ================================== */
 
-function startGame() {
+async function startGame() {
+
+    if (loadingGame) return;
+
     clearInterval(timerInterval);
     clearTimeout(nextRoundTimeout);
 
@@ -247,21 +303,60 @@ function startGame() {
     streak = 0;
     correctAnswers = 0;
     totalAnswers = 0;
+
     currentRound = 0;
 
-    answering = false;
+    answering = true;
+    loadingGame = true;
     gameRunning = true;
 
     activeRounds = shuffleRounds();
 
-    sameBtn.disabled = false;
-    differentBtn.disabled = false;
+    sameBtn.disabled = true;
+    differentBtn.disabled = true;
+
+    startBtn.disabled = true;
+    playAgainBtn.disabled = true;
 
     updateStats();
     showScreen(gameScreen);
 
-    loadRound();
-    startTimer();
+    message.textContent = "Loading photos... Please wait!";
+
+    roundNumber.textContent = "PREPARING GAME";
+
+    try {
+
+        await preloadImages();
+
+        // Stop if player has left the game
+        if (!gameRunning) return;
+
+        loadRound();
+
+        startTimer();
+
+    } catch (error) {
+
+        console.error("Image loading failed:", error);
+
+        gameRunning = false;
+
+        showScreen(welcomeScreen);
+        updateWelcome();
+
+        alert(
+            "Some photos could not load. Please check your images folder and try again."
+        );
+
+    } finally {
+
+        loadingGame = false;
+
+        startBtn.disabled = false;
+        playAgainBtn.disabled = false;
+
+    }
 }
 
 
@@ -270,9 +365,10 @@ function startGame() {
 ================================== */
 
 function loadRound() {
+
     if (!gameRunning) return;
 
-    // Stop after every available pair has been used.
+    // Stop after every available pair has been used
     if (currentRound >= activeRounds.length) {
         endGame("completed");
         return;
@@ -292,7 +388,8 @@ function loadRound() {
     roundNumber.textContent =
         `PAIR ${String(currentRound + 1).padStart(2, "0")} / ${String(activeRounds.length).padStart(2, "0")}`;
 
-    message.textContent = "Are these two photos the same?";
+    message.textContent =
+        "Are these two photos the same?";
 
     answering = false;
 
@@ -310,7 +407,9 @@ function loadRound() {
 ================================== */
 
 function startTimer() {
+
     timerInterval = setInterval(() => {
+
         if (!gameRunning) return;
 
         timeLeft--;
@@ -318,9 +417,13 @@ function startTimer() {
         updateStats();
 
         if (timeLeft <= 0) {
+
             timeLeft = 0;
+
             updateStats();
+
             endGame("time");
+
         }
 
     }, 1000);
@@ -332,7 +435,14 @@ function startTimer() {
 ================================== */
 
 function checkAnswer(choice) {
-    if (!gameRunning || answering) return;
+
+    if (
+        !gameRunning ||
+        answering ||
+        loadingGame
+    ) {
+        return;
+    }
 
     answering = true;
 
@@ -343,11 +453,13 @@ function checkAnswer(choice) {
 
     const round = activeRounds[currentRound];
 
-    const responseTime = (Date.now() - roundStartTime) / 1000;
+    const responseTime =
+        (Date.now() - roundStartTime) / 1000;
 
     if (choice === round.answer) {
 
         correctAnswers++;
+
         streak++;
 
         // Base points
@@ -357,11 +469,17 @@ function checkAnswer(choice) {
         let speedBonus = 0;
 
         if (responseTime <= 3) {
+
             speedBonus = 75;
+
         } else if (responseTime <= 5) {
+
             speedBonus = 50;
+
         } else if (responseTime <= 8) {
+
             speedBonus = 25;
+
         }
 
         points += speedBonus;
@@ -370,8 +488,11 @@ function checkAnswer(choice) {
         let streakBonus = 0;
 
         if (streak % 3 === 0) {
+
             streakBonus = 25;
+
             points += streakBonus;
+
         }
 
         score += points;
@@ -395,21 +516,27 @@ function checkAnswer(choice) {
         score = Math.max(0, score - 50);
 
         message.textContent = "Not quite! -50 points";
+
     }
 
     // Update best score during the game
     if (score > bestScore) {
+
         bestScore = score;
+
         saveBestScore();
+
     }
 
     updateStats();
 
     // Move to next pair
     nextRoundTimeout = setTimeout(() => {
+
         if (!gameRunning) return;
 
         currentRound++;
+
         loadRound();
 
     }, 900);
@@ -421,9 +548,11 @@ function checkAnswer(choice) {
 ================================== */
 
 function endGame(reason) {
+
     if (!gameRunning) return;
 
     gameRunning = false;
+
     answering = true;
 
     clearInterval(timerInterval);
@@ -435,36 +564,57 @@ function endGame(reason) {
     const isNewRecord = score > bestScore;
 
     if (isNewRecord) {
+
         bestScore = score;
+
         saveBestScore();
+
     }
 
     const accuracy = totalAnswers > 0
-        ? Math.round((correctAnswers / totalAnswers) * 100)
+        ? Math.round(
+            (correctAnswers / totalAnswers) * 100
+        )
         : 0;
 
     $("finalScore").textContent = score;
+
     $("finalBest").textContent = bestScore;
+
     $("finalCorrect").textContent = correctAnswers;
+
     $("finalAccuracy").textContent = `${accuracy}%`;
 
-    $("newRecord").classList.toggle("hidden", !isNewRecord);
+    $("newRecord").classList.toggle(
+        "hidden",
+        !isNewRecord
+    );
 
     if (reason === "completed") {
+
         $("endHeading").textContent = "AMAZING!";
+
         $("endMessage").textContent =
             "You completed every available photo pair!";
+
     } else if (reason === "quit") {
+
         $("endHeading").textContent = "GAME ENDED";
+
         $("endMessage").textContent =
             "Your challenge has been stopped.";
+
     } else {
+
         $("endHeading").textContent = "TIME'S UP!";
+
         $("endMessage").textContent =
             "Your 60-second challenge is over.";
+
     }
 
     updateWelcome();
+
     showScreen(gameOverScreen);
 }
 
@@ -486,14 +636,31 @@ differentBtn.addEventListener("click", () => {
 });
 
 homeBtn.addEventListener("click", () => {
-    if (gameRunning) {
+
+    if (gameRunning && !loadingGame) {
+
         endGame("quit");
+
+    } else if (loadingGame) {
+
+        gameRunning = false;
+
+        loadingGame = false;
+
+        showScreen(welcomeScreen);
+
+        updateWelcome();
+
     }
+
 });
 
 homeButton.addEventListener("click", () => {
+
     updateWelcome();
+
     showScreen(welcomeScreen);
+
 });
 
 
